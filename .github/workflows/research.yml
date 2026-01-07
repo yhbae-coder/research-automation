@@ -1,0 +1,32 @@
+name: Research Automation
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: '리서치 토픽'
+        required: true
+        type: string
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run research script
+        run: python scripts/research.py "${{ github.event.inputs.topic }}"
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
