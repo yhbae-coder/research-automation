@@ -111,13 +111,13 @@ export interface UserInput {
 }
 
 // ============================================
-// AI 모델 설정
+// AI 모델 설정 (2026년 1월 기준 최신)
 // ============================================
 export const AIModels = {
-  BRAIN: 'anthropic/claude-3-opus',           // 전략/카피/디렉팅
-  VISION: 'google/gemini-2.0-flash-001',      // 자산 분석
-  VISUAL: 'google/imagen-3',                  // 이미지 생성 (Nano Banana Pro)
-  CRITIC: 'deepseek/deepseek-r1',             // 논리 검증
+  BRAIN: 'anthropic/claude-opus-4.5',              // 전략/카피/디렉팅 (최고 성능)
+  VISION: 'google/gemini-3-pro-preview',           // 자산 분석 (멀티모달 리더)
+  VISUAL: 'google/gemini-3-pro-image-preview',     // 이미지 생성 (Nano Banana Pro, 텍스트 94% 정확도)
+  CRITIC: 'google/gemini-3-flash-preview',         // 논리 검증 (빠른 추론)
 } as const;
 
 // ============================================
